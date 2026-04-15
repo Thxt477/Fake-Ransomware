@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Dark UI Interface</title>
+
+<style>
+body {
+    background-color: #000;
+    color: #fff;
+    font-family: monospace;
+    text-align: center;
+}
+
+.container {
+    margin-top: 50px;
+}
+
+.warning {
+    font-size: 24px;
+    margin-bottom: 20px;
+}
+
+.timer {
+    font-size: 30px;
+    margin: 20px 0;
+}
+
+.progress-bar {
+    width: 300px;
+    height: 10px;
+    background: #333;
+    margin: 10px auto;
+    position: relative;
+}
+
+.progress {
+    width: 20%;
+    height: 100%;
+    background: #fff;
+}
+
+.terminal {
+    width: 600px;
+    height: 200px;
+    margin: 30px auto;
+    background: #111;
+    border: 1px solid #555;
+    padding: 10px;
+    text-align: left;
+    overflow-y: auto;
+}
+
+input {
+    padding: 5px;
+    width: 250px;
+    background: #000;
+    border: 1px solid #555;
+    color: #fff;
+}
+
+button {
+    padding: 5px 10px;
+    background: #fff;
+    border: none;
+    cursor: pointer;
+}
+
+.image-box {
+    position: fixed;
+    top: 80px;
+    left: 10px;
+    width: 350px;
+}
+
+.image-box img {
+    width: 100%;
+}
+
+.image-text {
+    position: absolute;
+    bottom: 10px;
+    left: 10px;
+    color: #00ff00;
+    font-size: 16px;
+    background: rgba(0,0,0,0.6);
+    padding: 4px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="warning">⚠ OOPS! YOUR FILES ARE ENCRYPTED</div>
+
+<div class="section">
+<h3>HOW DO I PLAY?</h3>
+<p>Transfer $5,000 in Bitcoin to this address: bc1q5gU8mscxgd573HueeisyegnpeYHSTje735DGE74KS.</p>
+</div>
+
+<div class="section">
+<h3>WARNING</h3>
+<p>If you do not pay, the amount will increase by $5,000.</p>
+</div>
+
+<div>Enter code:</div>
+<input type="text" placeholder="Key...">
+<br><br>
+<button>Validate</button>
+
+<div class="timer" id="timer">24:00:00</div>
+
+<div class="progress-bar">
+    <div class="progress" id="progress"></div>
+</div>
+
+<div class="terminal" id="terminal">
+    Initializing...<br>
+</div>
+
+</div>
+
+<!-- IMAGE + TEXT -->
+<div class="image-box">
+    <img src="https://static-cdn.jtvnw.net/jtv_user_pictures/5a486272-65d8-4aff-89c1-0716e521523f-profile_image-300x300.png">
+</div>
+
+<script>
+let time = 24 * 60 * 60;
+let timerElement = document.getElementById("timer");
+let progress = document.getElementById("progress");
+let terminal = document.getElementById("terminal");
+
+const messages = [
+    "Initializing...",
+    "Process running...",
+    "Connecting to server...",
+    "Transferring data...",
+    "Analyzing files...",
+    "Encrypting files...",
+    "Secure access...",
+    "Injecting code...",
+    "Extracting data..."
+];
+
+// TIMER
+setInterval(() => {
+    let h = Math.floor(time / 3600);
+    let m = Math.floor((time % 3600) / 60);
+    let s = time % 60;
+
+    timerElement.textContent =
+        `${h.toString().padStart(2,'0')}:` +
+        `${m.toString().padStart(2,'0')}:` +
+        `${s.toString().padStart(2,'0')}`;
+
+    time--;
+
+    let percent = 100 - (time / (24*60*60)) * 100;
+    progress.style.width = percent + "%";
+
+}, 1000);
+
+// TERMINAL
+setInterval(() => {
+    let randomMsg = messages[Math.floor(Math.random() * messages.length)];
+
+    terminal.innerHTML += randomMsg + "<br>";
+
+    let lines = terminal.innerHTML.split("<br>");
+    if (lines.length > 100) {
+        terminal.innerHTML = lines.slice(-100).join("<br>");
+    }
+
+    terminal.scrollTop = terminal.scrollHeight;
+
+}, 100);
+</script>
+
+</body>
+</html>
